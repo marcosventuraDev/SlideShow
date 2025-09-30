@@ -1,0 +1,96 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.slider-container {
+    width: 800px; /* Largura visível do slider */
+    height: 400px; /* Altura visível do slider */
+    overflow: hidden; /* **ESSENCIAL**: Esconde o que está fora do contêiner */
+    position: relative;
+    border: 8px solid #333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.slider-wrapper {
+    display: flex; /* Faz com que as imagens fiquem lado a lado */
+    width: fit-content; /* Se ajusta ao conteúdo, ou seja, à soma das larguras das imagens */
+    height: 100%;
+    transition: transform 0.7s ease-in-out; /* **ESSENCIAL**: A animação de deslizamento */
+
+    user-select: none;        /* não deixa selecionar texto/imagens */
+  -webkit-user-drag: none;  /* Safari/Chrome: bloqueia drag padrão */
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+.slider-wrapper img {
+    width: 800px; /* Cada imagem tem a largura exata do container */
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    flex-shrink: 0; /* Previne que as imagens encolham */
+
+      pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* --- Botões de Navegação --- */
+.nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+    border-radius: 5px;
+}
+
+.nav-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.nav-button.prev {
+    left: 10px;
+}
+
+.nav-button.next {
+    right: 10px;
+}
+
+/* --- Indicadores (Bolinhas) --- */
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.dot.active {
+    background-color: #333; /* Cor da bolinha ativa */
+    transform: scale(1.2);
+    border: 2px solid white;
+}
